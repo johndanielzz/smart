@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSales - Weekly Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="page-title">
+                <h1>Weekly Insights</h1>
+                <p>Current week analytics for revenue, products, and customers.</p>
+            </div>
+            <div class="page-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <button id="themeBtn" class="btn btn-secondary"><i class="fas fa-adjust"></i> Theme</button>
+                <button id="exportWeekCsv" class="btn btn-secondary"><i class="fas fa-file-csv"></i> Export CSV</button>
+                <button id="refreshBtn" class="btn btn-primary"><i class="fas fa-rotate"></i> Refresh</button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="label">Week Range</span>
+                <span class="value" id="weekRange">-</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Revenue</span>
+                <span class="value" id="statRevenue">GMD 0.00</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Transactions</span>
+                <span class="value" id="statTransactions">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Items Sold</span>
+                <span class="value" id="statItems">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Average Sale</span>
+                <span class="value" id="statAverage">GMD 0.00</span>
+            </article>
+        </section>
+
+        <section class="page-card" style="margin-bottom: 1rem;">
+            <div class="page-card-header">
+                <h3>Daily Revenue This Week</h3>
+                <span class="muted">Sun to today</span>
+            </div>
+            <div class="chart-area">
+                <canvas id="weekChart"></canvas>
+            </div>
+        </section>
+
+        <section class="panel-grid">
+            <article class="page-card">
+                <div class="page-card-header">
+                    <h3>Top Products</h3>
+                </div>
+                <div style="padding: 0.75rem;">
+                    <ul class="simple-list" id="topProductsList">
+                        <li class="empty">Loading...</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="page-card">
+                <div class="page-card-header">
+                    <h3>Top Customers</h3>
+                </div>
+                <div style="padding: 0.75rem;">
+                    <ul class="simple-list" id="topCustomersList">
+                        <li class="empty">Loading...</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section class="page-card">
+            <div class="page-card-header">
+                <h3>Weekly Sales Records</h3>
+                <span class="muted">Latest first</span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Customer</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weekSalesBody">
+                        <tr>
+                            <td colspan="6" class="empty">Loading weekly sales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/weekly-insights-page.js"></script>
+</body>
+</html>

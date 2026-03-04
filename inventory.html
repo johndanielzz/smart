@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSales - Inventory Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="page-title">
+                <h1>Inventory Manager</h1>
+                <p>Track stock levels, restock quickly, and monitor low-stock items.</p>
+            </div>
+            <div class="page-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <button id="themeBtn" class="btn btn-secondary"><i class="fas fa-adjust"></i> Theme</button>
+                <button id="inventoryRefresh" class="btn btn-primary"><i class="fas fa-rotate"></i> Refresh</button>
+            </div>
+        </header>
+
+        <div id="pageMessage" class="muted" style="min-height: 20px; margin-bottom: 0.6rem;"></div>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="label">Total Products</span>
+                <span class="value" id="statTotalProducts">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Tracked Stock</span>
+                <span class="value" id="statTracked">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Low Stock</span>
+                <span class="value" id="statLow">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Untracked</span>
+                <span class="value" id="statUntracked">0</span>
+            </article>
+        </section>
+
+        <section class="toolbar">
+            <input type="text" id="inventorySearch" class="search-input" placeholder="Search by product or category...">
+            <div class="filter-chips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="low">Low Stock</button>
+                <button class="chip" data-filter="tracked">Tracked</button>
+                <button class="chip" data-filter="untracked">Untracked</button>
+            </div>
+        </section>
+
+        <section class="page-card">
+            <div class="page-card-header">
+                <h3>Inventory Table</h3>
+                <span class="muted">Tip: use +/- buttons for quick stock adjustments</span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Threshold</th>
+                            <th>Stock Controls</th>
+                            <th>Tracking</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <tr>
+                            <td colspan="7" class="empty">Loading inventory...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/inventory-page.js"></script>
+</body>
+</html>

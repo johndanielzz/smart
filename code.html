@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSales - Code Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="page-title">
+                <h1>Code Center</h1>
+                <p>Generate, save, and print product codes for fast camera scanning in Sales.</p>
+            </div>
+            <div class="page-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <a href="index.html#sales" class="btn btn-secondary"><i class="fas fa-camera"></i> Open Sales Scanner</a>
+                <button id="themeBtn" class="btn btn-secondary"><i class="fas fa-adjust"></i> Theme</button>
+                <button id="printCodesBtn" class="btn btn-secondary"><i class="fas fa-print"></i> Print Codes</button>
+                <button id="exportCodesCsvBtn" class="btn btn-secondary"><i class="fas fa-file-csv"></i> Export Codes CSV</button>
+                <button id="codeRefreshBtn" class="btn btn-primary"><i class="fas fa-rotate"></i> Refresh</button>
+            </div>
+        </header>
+
+        <div id="pageMessage" class="status-note muted"></div>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="label">Total Products</span>
+                <span class="value" id="statCodeTotalProducts">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Products With Codes</span>
+                <span class="value" id="statCodeWithCodes">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Missing Codes</span>
+                <span class="value" id="statCodeMissing">0</span>
+            </article>
+            <article class="stat-card">
+                <span class="label">Ready To Scan</span>
+                <span class="value" id="statCodeReady">0</span>
+            </article>
+        </section>
+
+        <section class="toolbar">
+            <input type="text" id="codeSearchInput" class="search-input" placeholder="Search by product, category, or code...">
+            <div class="filter-chips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="with-code">With Code</button>
+                <button class="chip" data-filter="missing-code">Missing Code</button>
+            </div>
+            <button id="generateMissingCodesBtn" class="btn btn-primary">
+                <i class="fas fa-wand-magic-sparkles"></i> Generate Missing Codes
+            </button>
+        </section>
+
+        <section class="page-card">
+            <div class="page-card-header">
+                <h3>Product Codes</h3>
+                <span class="muted">Write or print codes, then scan in Sales and click Mark Sold.</span>
+            </div>
+            <div style="padding: 1rem;">
+                <div class="code-grid" id="codeGrid">
+                    <div class="empty">Loading product codes...</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/code-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSales Pro - Advanced Sales Record System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- SheetJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- QR/Barcode Scanner -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>SmartSales</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active" data-section="dashboard">
+                    <a href="#dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li data-section="products">
+                    <a href="#products">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li data-section="sales">
+                    <a href="#sales">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Sales</span>
+                    </a>
+                </li>
+                <li data-section="reports">
+                    <a href="#reports">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li data-section="settings">
+                    <a href="#settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="nav-divider">
+                    <span>Extra Pages</span>
+                </li>
+                <li class="external-link">
+                    <a href="inventory.html">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Inventory Page</span>
+                    </a>
+                </li>
+                <li class="external-link">
+                    <a href="weekly-insights.html">
+                        <i class="fas fa-chart-area"></i>
+                        <span>Weekly Insights</span>
+                    </a>
+                </li>
+                <li class="external-link">
+                    <a href="code.html">
+                        <i class="fas fa-qrcode"></i>
+                        <span>Code Center</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="business-name" id="businessNameDisplay">
+                <i class="fas fa-store"></i>
+                <span>My Store</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="navbar-title">
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+
+            <!-- Quick Sale Input -->
+            <div class="quick-sale-container">
+                <div class="quick-sale-input-wrapper">
+                    <i class="fas fa-bolt"></i>
+                    <input type="text" id="quickSaleInput" placeholder="Quick sale - type product name or code..." autocomplete="off">
+                    <div class="quick-sale-dropdown" id="quickSaleDropdown"></div>
+                </div>
+            </div>
+            
+            <div class="navbar-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadge">0</span>
+                </button>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="content-wrapper">
+            <!-- Dashboard Section -->
+            <section class="section active" id="dashboard-section">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon products">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Total Products</p>
+                            <h3 class="card-value" id="totalProducts">0</h3>
+                        </div>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Active</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon sales">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Total Sales</p>
+                            <h3 class="card-value" id="totalSales">0</h3>
+                        </div>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>All Time</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Revenue Today</p>
+                            <h3 class="card-value" id="revenueToday">GMD 0.00</h3>
+                        </div>
+                        <div class="card-trend" id="revenueTodayTrend">
+                            <i class="fas fa-minus"></i>
+                            <span>No change</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon weekly">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Revenue This Week</p>
+                            <h3 class="card-value" id="revenueWeek">GMD 0.00</h3>
+                        </div>
+                        <div class="card-trend" id="revenueWeekTrend">
+                            <i class="fas fa-minus"></i>
+                            <span>No change</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon monthly">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Revenue This Month</p>
+                            <h3 class="card-value" id="revenueMonth">GMD 0.00</h3>
+                        </div>
+                        <div class="card-trend" id="revenueMonthTrend">
+                            <i class="fas fa-minus"></i>
+                            <span>No change</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon best">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Best Seller</p>
+                            <h3 class="card-value" id="bestSeller">-</h3>
+                        </div>
+                        <div class="card-trend up">
+                            <i class="fas fa-star"></i>
+                            <span>Top Product</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon customer">
+                            <i class="fas fa-user-tag"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Top Customer</p>
+                            <h3 class="card-value" id="topCustomer">-</h3>
+                        </div>
+                        <div class="card-trend up">
+                            <i class="fas fa-handshake"></i>
+                            <span>Loyalty</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon stock">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-label">Low Stock Items</p>
+                            <h3 class="card-value" id="lowStockCount">0</h3>
+                        </div>
+                        <div class="card-trend down">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Needs Restock</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Daily Sales</h3>
+                            <div class="chart-actions">
+                                <select id="dailyChartRange">
+                                    <option value="7">Last 7 Days</option>
+                                    <option value="14">Last 14 Days</option>
+                                    <option value="30" selected>Last 30 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="dailySalesChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Product Distribution</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="productPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-card wide">
+                        <div class="chart-header">
+                            <h3>Weekly Revenue</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="weeklyRevenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-insights">
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <h3>Monthly Goal Progress</h3>
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" id="goalProgressFill"></div>
+                        </div>
+                        <p class="goal-progress-value" id="goalProgressValue">No goal set</p>
+                        <p class="goal-progress-label" id="goalProgressLabel">Set a monthly goal in Settings</p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <h3>Low Stock Alerts</h3>
+                            <a href="inventory.html" class="btn-link">Manage</a>
+                        </div>
+                        <ul class="low-stock-list" id="lowStockList">
+                            <li class="low-stock-empty">
+                                <i class="fas fa-check-circle"></i>
+                                <span>All tracked products are healthy</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Recent Sales -->
+                <div class="recent-sales-card">
+                    <div class="card-header">
+                        <h3>Recent Sales</h3>
+                        <button class="btn-link" onclick="navigateTo('sales')">View All <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentSalesTable">
+                                <tr>
+                                    <td colspan="4" class="empty-state">No recent sales</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="section" id="products-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h3>Product Management</h3>
+                        <p>Manage your product inventory</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Product
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="productSearch" placeholder="Search products...">
+                    </div>
+                    <div class="toolbar-actions">
+                        <select id="productSort">
+                            <option value="name">Sort by Name</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="date">Sort by Date</option>
+                            <option value="stock-low">Stock: Low to High</option>
+                        </select>
+                        <select id="productCategoryFilter">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="quick-add-product-card">
+                    <div class="quick-add-header">
+                        <h4>Quick Add Product</h4>
+                        <p>Add products fast without opening the modal</p>
+                    </div>
+                    <div class="quick-add-grid">
+                        <input type="text" id="quickProductName" placeholder="Product name">
+                        <input type="number" id="quickProductPrice" min="0" step="0.01" placeholder="Price">
+                        <input type="text" id="quickProductCategory" placeholder="Category (optional)">
+                        <input type="number" id="quickProductStock" min="0" placeholder="Stock (optional)">
+                        <input type="text" id="quickProductCode" placeholder="Code (optional)">
+                        <button class="btn btn-primary" id="quickAddProductBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Product
+                        </button>
+                        <button class="btn btn-secondary" id="importProductsCsvBtn">
+                            <i class="fas fa-file-import"></i>
+                            Import CSV
+                        </button>
+                        <input type="file" id="importProductsCsvInput" accept=".csv" style="display:none">
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be rendered here -->
+                </div>
+                
+                <div class="empty-state" id="productsEmpty">
+                    <i class="fas fa-box-open"></i>
+                    <h3>No Products Yet</h3>
+                    <p>Add your first product to get started</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('addProductBtn').click()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sales Section -->
+            <section class="section" id="sales-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h3>Sales Management</h3>
+                        <p>Record and track your sales</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn btn-primary" id="addSaleBtn">
+                            <i class="fas fa-plus"></i>
+                            New Sale
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Date Filters -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="today">Today</button>
+                            <button class="filter-btn" data-filter="week">This Week</button>
+                            <button class="filter-btn" data-filter="month">This Month</button>
+                            <button class="filter-btn" data-filter="all">All Time</button>
+                            <button class="filter-btn" data-filter="custom">Custom</button>
+                        </div>
+                    </div>
+                    <div class="filter-group custom-dates" id="customDates" style="display: none;">
+                        <input type="date" id="filterStartDate">
+                        <span>to</span>
+                        <input type="date" id="filterEndDate">
+                        <button class="btn btn-sm" id="applyFilter">Apply</button>
+                    </div>
+                </div>
+                
+                <!-- Sales Stats -->
+                <div class="sales-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Revenue</span>
+                        <span class="stat-value" id="salesTotalRevenue">GMD 0.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Items Sold</span>
+                        <span class="stat-value" id="salesTotalItems">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Average Sale</span>
+                        <span class="stat-value" id="salesAvgSale">GMD 0.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Transactions</span>
+                        <span class="stat-value" id="salesTransactions">0</span>
+                    </div>
+                </div>
+
+                <div class="scanner-card">
+                    <div class="scanner-header">
+                        <h3>Scan Product Code</h3>
+                        <div class="scanner-header-actions">
+                            <button class="btn btn-secondary btn-sm" id="startScannerBtn">
+                                <i class="fas fa-camera"></i> Start Camera
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="stopScannerBtn" disabled>
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="toggleScannerTorchBtn" disabled>
+                                <i class="fas fa-lightbulb"></i> Torch Off
+                            </button>
+                        </div>
+                    </div>
+                    <div class="scanner-body">
+                        <div class="scanner-viewport" id="scannerViewport"></div>
+                        <div class="scanner-controls">
+                            <div class="form-group">
+                                <label>Camera Source</label>
+                                <div class="scanner-inline">
+                                    <select id="scannerCameraSelect">
+                                        <option value="">Auto (Back Camera)</option>
+                                    </select>
+                                    <button class="btn btn-secondary btn-sm" id="refreshScannerCamerasBtn">Refresh</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Image Scan (Fallback)</label>
+                                <div class="scanner-inline">
+                                    <button class="btn btn-secondary btn-sm" id="scanCodeImageBtn">
+                                        <i class="fas fa-image"></i> Scan Image
+                                    </button>
+                                    <input type="file" id="scanCodeImageInput" accept="image/*" capture="environment" style="display:none">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Scanned Code</label>
+                                <div class="scanner-inline">
+                                    <input type="text" id="scannerCodeInput" placeholder="Scan or type code manually">
+                                    <button class="btn btn-secondary btn-sm" id="findScannedProductBtn">Find</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                <input type="number" id="scannerQuantity" min="1" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Customer</label>
+                                <input type="text" id="scannerCustomer" value="Walk-in">
+                            </div>
+                            <label class="scanner-toggle">
+                                <input type="checkbox" id="scannerAutoMarkSold">
+                                <span>Auto mark sold after recognition</span>
+                            </label>
+                            <p class="scanner-help">
+                                Tip: if live camera misses a code, tap <strong>Scan Image</strong> and upload a clear product code image.
+                            </p>
+                            <div class="scanner-session">
+                                <div class="scanner-session-header">
+                                    <strong>Scanner Session</strong>
+                                    <button class="btn btn-secondary btn-sm" id="clearScannerSessionBtn">
+                                        <i class="fas fa-eraser"></i> Clear Session
+                                    </button>
+                                </div>
+                                <div class="scanner-session-grid">
+                                    <div class="scanner-session-item">
+                                        <span>Recognized</span>
+                                        <strong id="scannerSessionRecognized">0</strong>
+                                    </div>
+                                    <div class="scanner-session-item">
+                                        <span>Sold</span>
+                                        <strong id="scannerSessionSold">0</strong>
+                                    </div>
+                                    <div class="scanner-session-item">
+                                        <span>Not Matched</span>
+                                        <strong id="scannerSessionFailed">0</strong>
+                                    </div>
+                                    <div class="scanner-session-item wide">
+                                        <span>Last Event</span>
+                                        <strong id="scannerSessionLast">None</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scanner-match" id="scannerMatchResult">
+                                <i class="fas fa-info-circle"></i>
+                                <span>No code scanned yet</span>
+                            </div>
+                            <button class="btn btn-primary" id="markScannedSoldBtn" disabled>
+                                <i class="fas fa-check"></i> Mark Sold
+                            </button>
+                            <button class="btn btn-secondary" id="undoScannedSaleBtn" disabled>
+                                <i class="fas fa-rotate-left"></i> Undo Last Scanned Sale
+                            </button>
+                            <p class="scanner-status" id="scannerStatusText">Camera stopped</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sales Table -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Sales Records</h3>
+                        <div class="table-actions">
+                            <button class="btn-icon" title="Export PDF" onclick="exportToPDF()">
+                                <i class="fas fa-file-pdf"></i>
+                            </button>
+                            <button class="btn-icon" title="Export Excel" onclick="exportToExcel()">
+                                <i class="fas fa-file-excel"></i>
+                            </button>
+                            <button class="btn-icon" title="Export CSV" onclick="exportToCSV()">
+                                <i class="fas fa-file-csv"></i>
+                            </button>
+                            <button class="btn-icon" title="Print" onclick="window.print()">
+                                <i class="fas fa-print"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table" id="salesTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product</th>
+                                    <th>Customer</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody">
+                                <tr>
+                                    <td colspan="8" class="empty-state">No sales recorded yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <!-- Pagination -->
+                        <div class="pagination" id="salesPagination">
+                            <button class="pagination-btn" id="prevPage" disabled>
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <span class="pagination-info" id="paginationInfo">Page 1 of 1</span>
+                            <button class="pagination-btn" id="nextPage" disabled>
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section class="section" id="reports-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h3>Reports & Analytics</h3>
+                        <p>Generate reports and export data</p>
+                    </div>
+                </div>
+                
+                <!-- Report Options -->
+                <div class="report-options">
+                    <div class="report-card" onclick="generateReport('daily')">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <h4>Daily Report</h4>
+                        <p>View today's sales performance</p>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('weekly')">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <h4>Weekly Report</h4>
+                        <p>Weekly sales analysis</p>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('monthly')">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Monthly Report</h4>
+                        <p>Monthly revenue overview</p>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('custom')">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-range"></i>
+                        </div>
+                        <h4>Custom Report</h4>
+                        <p>Select custom date range</p>
+                    </div>
+                </div>
+                
+                <!-- Export Actions -->
+                <div class="export-section">
+                    <h3>Export Data</h3>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Export to PDF</span>
+                        </button>
+                        <button class="export-btn" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <span>Export to Excel</span>
+                        </button>
+                        <button class="export-btn" onclick="exportToCSV()">
+                            <i class="fas fa-file-csv"></i>
+                            <span>Export to CSV</span>
+                        </button>
+                        <button class="export-btn" onclick="exportToImage()">
+                            <i class="fas fa-file-image"></i>
+                            <span>Export to Image</span>
+                        </button>
+                        <button class="export-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i>
+                            <span>Print Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <h3>Open Advanced Pages</h3>
+                    <div class="export-buttons">
+                        <a class="export-btn" href="inventory.html">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory Manager</span>
+                        </a>
+                        <a class="export-btn" href="weekly-insights.html">
+                            <i class="fas fa-chart-area"></i>
+                            <span>Weekly Insights</span>
+                        </a>
+                        <a class="export-btn" href="code.html">
+                            <i class="fas fa-qrcode"></i>
+                            <span>Code Center</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Data Management -->
+                <div class="data-management">
+                    <h3>Data Management</h3>
+                    <div class="data-actions">
+                        <div class="data-action">
+                            <div class="action-info">
+                                <i class="fas fa-download"></i>
+                                <div>
+                                    <h4>Backup Data</h4>
+                                    <p>Download all your data as JSON</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="backupData()">
+                                <i class="fas fa-download"></i> Backup
+                            </button>
+                        </div>
+                        
+                        <div class="data-action">
+                            <div class="action-info">
+                                <i class="fas fa-upload"></i>
+                                <div>
+                                    <h4>Restore Data</h4>
+                                    <p>Restore from a backup file</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="document.getElementById('restoreInput').click()">
+                                <i class="fas fa-upload"></i> Restore
+                            </button>
+                            <input type="file" id="restoreInput" accept=".json" style="display: none" onchange="restoreData(event)">
+                        </div>
+                        
+                        <div class="data-action danger">
+                            <div class="action-info">
+                                <i class="fas fa-trash"></i>
+                                <div>
+                                    <h4>Clear All Data</h4>
+                                    <p>Permanently delete all data</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-danger" onclick="confirmClearData()">
+                                <i class="fas fa-trash"></i> Clear Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="section" id="settings-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h3>Settings</h3>
+                        <p>Customize your application</p>
+                    </div>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h4>Business Information</h4>
+                        <div class="setting-item">
+                            <label>Business Name</label>
+                            <input type="text" id="businessNameInput" placeholder="My Store" value="My Store">
+                            <button class="btn btn-sm" onclick="saveBusinessName()">Save</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Currency Symbol</label>
+                            <select id="currencySelect">
+                                <option value="GMD ">GMD (Dalasi)</option>
+                                <option value="$">$ (USD)</option>
+                                <option value="€">€ (EUR)</option>
+                                <option value="£">£ (GBP)</option>
+                                <option value="¥">¥ (JPY/CNY)</option>
+                                <option value="₹">₹ (INR)</option>
+                                <option value="₩">₩ (KRW)</option>
+                            </select>
+                            <button class="btn btn-sm" onclick="saveCurrency()">Save</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Monthly Goal</label>
+                            <input type="number" id="monthlyGoalInput" min="0" step="0.01" placeholder="e.g. 5000">
+                            <button class="btn btn-sm" onclick="saveMonthlyGoal()">Save</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4>Appearance</h4>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <div class="theme-options">
+                                <button class="theme-option active" data-theme="light" onclick="setTheme('light')">
+                                    <i class="fas fa-sun"></i> Light
+                                </button>
+                                <button class="theme-option" data-theme="dark" onclick="setTheme('dark')">
+                                    <i class="fas fa-moon"></i> Dark
+                                </button>
+                                <button class="theme-option" data-theme="auto" onclick="setTheme('auto')">
+                                    <i class="fas fa-clock"></i> Auto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4>Keyboard Shortcuts</h4>
+                        <div class="shortcuts-list">
+                            <div class="shortcut-item">
+                                <span class="shortcut-key">Ctrl + N</span>
+                                <span>New Sale</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="shortcut-key">Ctrl + P</span>
+                                <span>Add Product</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="shortcut-key">Ctrl + D</span>
+                                <span>Toggle Dark Mode</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="shortcut-key">Ctrl + E</span>
+                                <span>Export Data</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="shortcut-key">Esc</span>
+                                <span>Close Modal</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4>About</h4>
+                        <div class="about-info">
+                            <p><strong>SmartSales Pro</strong></p>
+                            <p>Version 1.0.0</p>
+                            <p>Advanced Sales Record Management System</p>
+                            <p class="copyright">© 2024 SmartSales. All rights reserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Add Product</h3>
+                <button class="modal-close" onclick="closeModal('productModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label>Product Name *</label>
+                        <input type="text" id="productName" required placeholder="Enter product name">
+                        <span class="error-message" id="productNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="productCategory" placeholder="General">
+                        <span class="error-message" id="productCategoryError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Price *</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix" id="pricePrefix">GMD </span>
+                            <input type="number" id="productPrice" required min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <span class="error-message" id="productPriceError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Code (Optional)</label>
+                        <div class="scanner-inline">
+                            <input type="text" id="productCode" placeholder="e.g. MILK-10021">
+                            <button type="button" class="btn btn-secondary btn-sm" id="generateProductCodeBtn">
+                                <i class="fas fa-wand-magic-sparkles"></i> Generate
+                            </button>
+                        </div>
+                        <span class="error-message" id="productCodeError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Description (Optional)</label>
+                        <textarea id="productDescription" placeholder="Enter product description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Stock (Optional)</label>
+                        <input type="number" id="productStock" min="0" placeholder="Leave blank for unlimited stock">
+                        <span class="error-message" id="productStockError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Low Stock Alert Threshold</label>
+                        <input type="number" id="lowStockThreshold" min="0" value="5">
+                        <span class="error-message" id="lowStockThresholdError"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveProduct()">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Sale Modal -->
+    <div class="modal" id="saleModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Record New Sale</h3>
+                <button class="modal-close" onclick="closeModal('saleModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="saleForm">
+                    <div class="form-group">
+                        <label>Select Product *</label>
+                        <select id="saleProduct" required>
+                            <option value="">Choose a product...</option>
+                        </select>
+                        <span class="error-message" id="saleProductError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="saleCustomer" placeholder="Walk-in customer" value="Walk-in">
+                        <span class="error-message" id="saleCustomerError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity *</label>
+                        <input type="number" id="saleQuantity" required min="1" value="1" onchange="SalesModule.calculateSaleTotal()">
+                        <span class="error-message" id="saleQuantityError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Price</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix" id="salePricePrefix">GMD </span>
+                            <input type="text" id="saleUnitPrice" readonly value="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Total</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix" id="saleTotalPrefix">GMD </span>
+                            <input type="text" id="saleTotal" readonly value="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="saleDate">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('saleModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSale()">Record Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-sm">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Confirm Action</h3>
+                <button class="modal-close" onclick="closeModal('confirmModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h3 id="reportModalTitle">Report</h3>
+                <button class="modal-close" onclick="closeModal('reportModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="reportContent">
+                <!-- Report content will be rendered here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('reportModal')">Close</button>
+                <button class="btn btn-primary" onclick="printReport()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/sales.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
